@@ -3,7 +3,8 @@
 [![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.6.0-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Dataset](https://img.shields.io/badge/Dataset-fastMRI-green)](https://fastmri.med.nyu.edu/)
-A comparative study of real-valued and complex-valued Vision Transformers (ViTs) for accelerated brain MRI reconstruction using undersampled multi-coil k-space data from the [fastMRI dataset](https://fastmri.med.nyu.edu/).
+
+A comparative study of real-valued and complex-valued Vision Transformers (ViTs) for accelerated brain MRI reconstruction using undersampled multi-coil k-space data from the fastMRI dataset
 
 [Overview](#overview) •
 [Results](#results-showcase) •
@@ -105,6 +106,7 @@ conda activate MRI-Brain-Reconstruction
 
 ### 4. Train a Model
 
+```
 # Real U-Net
 python -m scripts.train --model real_unet --acceleration 4 --epochs 30 --num_workers 0
 
@@ -116,18 +118,21 @@ python -m scripts.train --model real_vit --acceleration 4 --epochs 30 --num_work
 
 # Complex ViT
 python -m scripts.train --model complex_vit --acceleration 4 --epochs 30 --num_workers 0
-
+``` 
 
 ### 5. Evaluate a Checkpoint
 
+```
 # Example: Evaluate the Real ViT checkpoint
 python -m scripts.evaluate --model real_vit --acceleration 4 --num_workers 0
-
+```
 
 ### 6. Visualize Reconstruction Results
 
+```
 # Example: Visualize the Real ViT reconstruction
 python -m scripts.visualize --model real_vit --acceleration 4 --num_workers 0
+```
 
 ## Project structure
 
@@ -188,7 +193,7 @@ MRI-Brain-Reconstruction/
 │   └── set_seed.py                    # Reproducibility seed helper
 ├── environment.yml                    # Conda environment specification
 └── README.md                          # Project overview and documentation
-
+```
 ### Scope and Limitations
 
 This study is limited to multicoil brain MRI data from the fastMRI dataset, specifically AXT2 acquisitions satisfying the predefined spatial-dimension and slice-consistency requirements.
